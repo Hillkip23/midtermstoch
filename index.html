@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH 6203 — Complete Exam Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:    #fdfaf5;
+  --paper2:   #f7f3ec;
+  --paper3:   #ede7d9;
+  --ink:      #1c1712;
+  --ink2:     #3d3529;
+  --ink3:     #6b5f4e;
+  --ink4:     #9c8f7a;
+  --rule:     #ddd4c0;
+  --rule2:    #c8bc9f;
+  --red:      #b33a2a; --red-bg:    #fdf0ed;
+  --blue:     #1f4e8c; --blue-bg:   #edf3fc;
+  --green:    #1a5c38; --green-bg:  #edf7f2;
+  --purple:   #5a2d82; --purple-bg: #f5effe;
+  --amber:    #8a5a00; --amber-bg:  #fdf6e3;
+  --teal:     #0e6a6a; --teal-bg:   #e6f5f5;
+  --serif:    'Source Serif 4', Georgia, serif;
+  --display:  'Playfair Display', Georgia, serif;
+  --mono:     'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper3);color:var(--ink);font-family:var(--serif);font-size:14.5px;line-height:1.7;min-height:100vh;}
+
+/* SHELL */
+.shell{max-width:1060px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,0.15);}
+
+/* TOP NAV */
+.top-nav{position:sticky;top:0;z-index:50;background:var(--ink2);display:flex;align-items:stretch;border-bottom:2px solid var(--ink);}
+.nav-brand{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:var(--rule);padding:0 20px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,0.1);white-space:nowrap;}
+.nav-brand strong{color:#fff;}
+.nav-tabs{display:flex;flex:1;}
+.nav-tab{flex:1;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:12px 6px;background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;border-right:1px solid rgba(255,255,255,0.06);}
+.nav-tab:hover{color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.05);}
+.nav-tab.active{color:#fff;border-bottom-color:var(--rule2);background:rgba(255,255,255,0.08);}
+.nav-tab .ts{display:block;font-size:16px;font-family:var(--display);font-weight:700;letter-spacing:0;margin-bottom:1px;}
+@media(max-width:700px){.nav-brand{display:none;}.nav-tab{padding:10px 4px;font-size:9px;}}
+
+/* PAGES */
+.page{display:none;padding:46px 52px 70px;}
+.page.active{display:block;animation:fi .25s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.page{padding:24px 16px 60px;}}
+
+/* PAGE HEADER */
+.pg-head{margin-bottom:38px;padding-bottom:18px;border-bottom:2px solid var(--ink2);display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.pg-head-left{flex:1;}
+.pg-eye{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px;}
+.pg-title{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.1;color:var(--ink);}
+.pg-title em{font-style:italic;color:var(--ink3);}
+.pg-sub{margin-top:5px;font-size:12.5px;color:var(--ink3);font-style:italic;}
+.pg-meta{font-family:var(--mono);font-size:10px;color:var(--ink4);text-align:right;line-height:1.9;}
+
+/* SECTION DIVIDER */
+.sdiv{display:flex;align-items:center;gap:12px;margin:32px 0 18px;}
+.sdiv-line{flex:1;height:1px;background:var(--rule);}
+.sdiv-label{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;}
+
+/* CARD */
+.card{border:1px solid var(--rule);margin-bottom:24px;page-break-inside:avoid;break-inside:avoid;}
+.card-head{display:flex;align-items:baseline;gap:10px;padding:11px 16px 9px;border-bottom:1px solid var(--rule);background:var(--paper2);flex-wrap:wrap;}
+.cid{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:0.12em;color:var(--ink4);min-width:24px;}
+.ctitle{font-family:var(--display);font-size:15px;font-weight:700;color:var(--ink);flex:1;}
+.tag{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;padding:2px 8px;border-radius:2px;}
+.ti{background:var(--purple-bg);color:var(--purple);}
+.tb{background:var(--blue-bg);color:var(--blue);}
+.ts2{background:var(--amber-bg);color:var(--amber);}
+.tc{background:var(--green-bg);color:var(--green);}
+.tp{background:var(--red-bg);color:var(--red);}
+.tpo{background:var(--teal-bg);color:var(--teal);}
+.to{background:var(--paper3);color:var(--ink3);border:1px solid var(--rule2);}
+.card-body{padding:14px 16px;}
+
+/* GIVEN BAR */
+.given{background:var(--paper2);border:1px solid var(--rule);border-left:3px solid var(--ink2);padding:8px 13px;margin-bottom:13px;font-size:12.5px;line-height:1.7;}
+.gl{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink4);margin-bottom:2px;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:0 11px;align-items:baseline;padding:6px 6px;border-bottom:1px solid var(--rule);}
+.step:last-child{border-bottom:none;}
+.sn{font-family:var(--mono);font-size:10px;color:var(--ink4);text-align:right;padding-top:2px;}
+.sb{font-size:13px;line-height:1.75;color:var(--ink2);}
+.sr{font-size:10px;font-style:italic;color:var(--ink4);text-align:right;white-space:nowrap;min-width:100px;}
+
+/* step highlights */
+.hr{background:var(--red-bg);} .hr .sn,.hr .sr{color:var(--red);}
+.hb{background:var(--blue-bg);} .hb .sn,.hb .sr{color:var(--blue);}
+.hg{background:var(--green-bg);} .hg .sn,.hg .sr{color:var(--green);}
+.ha{background:var(--amber-bg);} .ha .sn,.ha .sr{color:var(--amber);}
+.hp{background:var(--purple-bg);} .hp .sn,.hp .sr{color:var(--purple);}
+.ht{background:var(--teal-bg);} .ht .sn,.ht .sr{color:var(--teal);}
+
+/* inline math */
+.f{font-family:var(--mono);font-size:12px;color:var(--ink2);}
+.cr{color:var(--red);}.cb{color:var(--blue);}.cg{color:var(--green);}.cp{color:var(--purple);}.ca{color:var(--amber);}.ct{color:var(--teal);}
+
+/* RESULT */
+.result{border:1.5px solid var(--ink2);padding:9px 14px;margin-top:10px;background:var(--paper2);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.rl{font-family:var(--mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;}
+.rf{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:500;flex:1;line-height:1.6;}
+.qed{font-family:var(--display);font-size:16px;color:var(--ink3);}
+
+/* TRAP */
+.trap{border:1px solid var(--red);border-left:3px solid var(--red);background:var(--red-bg);padding:8px 12px;margin-top:9px;font-size:12px;line-height:1.7;color:var(--ink2);}
+.tl{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:2px;}
+
+/* NOTE */
+.note{border-left:2px solid var(--rule2);padding:5px 11px;margin:7px 0;font-size:12.5px;color:var(--ink3);font-style:italic;line-height:1.7;}
+
+/* INSIGHT */
+.insight{background:var(--amber-bg);border:1px solid #e0c060;border-left:3px solid var(--amber);padding:8px 12px;margin-top:8px;font-size:12px;color:var(--ink2);line-height:1.7;}
+.il{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+
+/* FBLOCK */
+.fb{font-family:var(--mono);font-size:12px;background:var(--paper3);border:1px solid var(--rule);border-left:3px solid var(--ink3);padding:9px 13px;margin:8px 0;color:var(--ink2);line-height:1.9;word-break:break-word;}
+
+/* T/F ROW */
+.tf-row{display:grid;grid-template-columns:64px 1fr;gap:0 12px;align-items:baseline;padding:7px 6px;border-bottom:1px solid var(--rule);font-size:13px;}
+.tf-row:last-child{border-bottom:none;}
+.tv{font-family:var(--mono);font-size:10px;font-weight:600;text-align:center;padding:2px 5px;}
+.tt{color:var(--green);background:var(--green-bg);}
+.tf{color:var(--red);background:var(--red-bg);}
+.tw{font-size:11.5px;color:var(--ink2);}
+.twhy{font-size:11px;color:var(--ink4);font-style:italic;display:block;margin-top:2px;}
+
+/* CONCEPT BLOCK */
+.cb2{margin-bottom:10px;}
+.cb2 .cbq{font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.cb2 .cba{font-size:13px;color:var(--ink2);line-height:1.8;padding-left:13px;border-left:2px solid var(--rule);}
+
+/* FOOTER */
+.doc-footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--ink4);letter-spacing:0.07em;flex-wrap:wrap;gap:8px;}
+
+@media print{.top-nav{display:none;}.page{display:block!important;padding:20px;}.page+.page{border-top:3px solid #000;page-break-before:always;}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-brand"><strong>MATH 6203</strong> &nbsp;·&nbsp; Complete Cheat Sheet</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('A')"><span class="ts">A</span>True / False</button>
+    <button class="nav-tab" onclick="show('B')"><span class="ts">B</span>Numerical</button>
+    <button class="nav-tab" onclick="show('C')"><span class="ts">C</span>Derivations</button>
+    <button class="nav-tab" onclick="show('D')"><span class="ts">D</span>Conceptual</button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     SECTION A — TRUE / FALSE
+═══════════════════════════════════════ -->
+<div id="page-A" class="page active">
+  <div class="pg-head">
+    <div class="pg-head-left">
+      <div class="pg-eye">Section A · 2 pts each</div>
+      <div class="pg-title">True / <em>False</em></div>
+      <div class="pg-sub">Verdicts, reasoning, and the traps that catch most students</div>
+    </div>
+    <div class="pg-meta">~5 questions on exam<br>State reason, not just T/F</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·1</span><span class="ctitle">Call &amp; Put Delta — Range and Signs</span><span class="tag ts2">Greeks</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Call delta is always strictly between 0 and 1.<span class="twhy">Δ_call = N(d₁) ∈ (0,1) since N is a CDF, never exactly 0 or 1 for finite d₁</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Call delta can equal exactly 1 for a deep ITM option.<span class="twhy">N(d₁) → 1 asymptotically but never reaches 1 for any finite stock price</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Put delta ∈ (−1, 0) always.<span class="twhy">Δ_put = N(d₁) − 1 ∈ (−1, 0); follows directly from put-call parity Δ_call − Δ_put = 1</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">An ATM call has delta ≈ 0.5.<span class="twhy">When S ≈ K, d₁ ≈ ½σ√T ≈ 0, N(0) = 0.5</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Gamma is negative for long options.<span class="twhy">Long calls and puts ALWAYS have Γ &gt; 0. Short options have Γ &lt; 0.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Vega is the same for a call and put with the same strike and maturity.<span class="twhy">∂(c−p)/∂σ = ∂φ/∂σ = 0, so ν_call = ν_put (put-call parity argument)</span></span></div>
+      </div>
+      <div class="insight"><div class="il">Memory Rule</div>For long options: Δ_call ∈ (0,1) · Δ_put ∈ (−1,0) · Γ &gt; 0 · ν &gt; 0 · Θ &lt; 0. Flip all signs for short.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·2</span><span class="ctitle">Brownian Motion — Variance, Scaling, Axioms</span><span class="tag tb">BM</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Var(W_t) = t².<span class="twhy">Var(W_t) = t (NOT t²). Std dev = √t.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">X_t = ½W_{4t} is a standard Brownian motion.<span class="twhy">Var = (½)²·4t = t ✓, Mean = 0 ✓, independent increments ✓</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">X_t = ρW_t + √(1−ρ²)W̃_t is a standard BM (W, W̃ independent).<span class="twhy">Var = ρ²t + (1−ρ²)t = t ✓. All three BM axioms hold.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">BM increments over overlapping intervals are independent.<span class="twhy">Independence holds only for NON-overlapping intervals. [0,1] and [0.5,1.5] are NOT independent.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">GBM S_t = S₀exp{(μ−σ²/2)t + σW_t} is always strictly positive.<span class="twhy">Exponential of any real number &gt; 0, so S_t &gt; 0 always.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Linear (generalized) BM S_t = S₀ + μt + σW_t is always non-negative for S₀ &gt; 0.<span class="twhy">W_t ~ N(0,√t) takes arbitrarily negative values, so S_t can go negative.</span></span></div>
+      </div>
+      <div class="fb">Scaling rule (memorize): Var(a · W_{bt}) = a²·b·t</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·3</span><span class="ctitle">Put-Call Parity &amp; Greek Relationships</span><span class="tag to">Options</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Γ_call = Γ_put for same strike and maturity.<span class="twhy">∂²(c−p)/∂S² = ∂²φ/∂S² = 0 (φ is linear in S) → Γ_call = Γ_put</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">ν_call = ν_put for same strike and maturity.<span class="twhy">∂(c−p)/∂σ = ∂φ/∂σ = 0 → ν_call = ν_put</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">A short call gives the right (not obligation) to sell the underlying.<span class="twhy">Short call = OBLIGATION to sell at K if exercised. The LONG holds the right.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">A forward contract requires paying F₀ at inception.<span class="twhy">φ₀ = 0 at inception. F₀ is the delivery price agreed today, paid only at maturity.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Δ_call − Δ_put = 1 always (model-free).<span class="twhy">Differentiate c − p = S − Ke^{−r̂T} w.r.t. S: ∂c/∂S − ∂p/∂S = 1</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">A European put can be worth more than K.<span class="twhy">Max payoff = K (stock goes to 0). So p ≤ Ke^{−r̂T} &lt; K. Can never exceed K.</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·4</span><span class="ctitle">Delta Hedging, Gamma–Theta, and P&amp;L</span><span class="tag ts2">Black-Scholes</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">A short gamma position always loses money on large stock moves, regardless of direction.<span class="twhy">P&L ≈ ½Γ(ΔS)²; Γ &lt; 0 and (ΔS)² ≥ 0 → P&L always ≤ 0</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">The approximation Θ ≈ −½σ²S²Γ is always exact.<span class="twhy">Exact ONLY when r̂ = 0. Full: Θ = r̂(f − SΔ) − ½σ²S²Γ</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Long gamma benefits from realized volatility exceeding implied volatility.<span class="twhy">Long gamma pays theta (implied vol) but earns from moves (realized vol). Profitable when realized &gt; implied.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">For a delta-hedged book, P&L ≈ ½Γ(ΔS)² + Θ·Δt.<span class="twhy">Δ·ΔS term cancels by construction of the delta hedge. Gamma and theta remain.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Θ is positive (gain) for long option positions.<span class="twhy">Long options decay in value over time: Θ &lt; 0 for long calls and puts. Short options have Θ &gt; 0.</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·5</span><span class="ctitle">Portfolio Theory T/F</span><span class="tag tpo">Portfolio</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Min-variance portfolio always has σ_P &lt; weighted average of individual σs (when ρ &lt; 1).<span class="twhy">This is the whole point of diversification. Cross-term 2w₁w₂σ₁σ₂ρ &lt; 2w₁w₂σ₁σ₂ when ρ &lt; 1.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">When ρ = 1, combining two assets always reduces risk.<span class="twhy">When ρ = 1: σ_P = w₁σ₁ + w₂σ₂ = weighted average. No reduction at all.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">When ρ = −1, a zero-risk portfolio can be constructed.<span class="twhy">w_A = σ_B/(σ_A+σ_B) → σ_P = 0. Perfect hedge.</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">σ_annual = σ_daily × 252.<span class="twhy">Variance scales with time, std dev with √time: σ_annual = σ_daily × √252 ≈ σ_daily × 15.87</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">Sharpe ratio measures excess return per unit of total risk.<span class="twhy">Sharpe = (r̄ − r_f)/σ. Higher = better risk-adjusted performance.</span></span></div>
+      </div>
+      <div class="fb">σ_annual = σ_daily × √252  ·  r̄_annual = r̄_daily × 252</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">A·6</span><span class="ctitle">Itô Calculus T/F</span><span class="tag ti">Itô</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">Classical chain rule applies directly to stochastic differentials: df(X) = f′(X) dX.<span class="twhy">Missing the Itô correction ½b²f″dt. Stochastic chain rule: df = f′dX + ½b²f″dt</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">(dW_t)² = dt in the Itô sense (quadratic variation).<span class="twhy">This is the fundamental fact of stochastic calculus. It's why the Itô correction is nonzero.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">If dX = μX dt + σX dW, then d(ln X) = (μ − σ²/2)dt + σ dW.<span class="twhy">Itô: f=ln x, f′=1/x, f″=−1/x². Correction: ½σ²X²·(−1/X²) = −σ²/2</span></span></div>
+        <div class="tf-row"><span class="tv tf">FALSE</span><span class="tw">The drift of Y_t = √X_t (where X is GBM(μ,σ)) is ½μ.<span class="twhy">Itô correction changes the drift: drift of √X is (½μ − σ²/8), not ½μ. The σ²/8 comes from f″ = −¼x^{−3/2}.</span></span></div>
+        <div class="tf-row"><span class="tv tt">TRUE</span><span class="tw">The stochastic integral ∫₀ᵀ W_t dW_t = ½W_T² − ½T.<span class="twhy">By Itô: d(W²) = 2W dW + dt → ∫W dW = ½W_T² − ½T. The −½T is the Itô correction.</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer"><span>MATH 6203 · Section A: True/False</span><span>Keyboard: press 1 · 2 · 3 · 4 to switch sections</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SECTION B — NUMERICAL
+═══════════════════════════════════════ -->
+<div id="page-B" class="page">
+  <div class="pg-head">
+    <div class="pg-head-left">
+      <div class="pg-eye">Section B · 5 pts each</div>
+      <div class="pg-title">Numerical / <em>Computation</em></div>
+      <div class="pg-sub">Step-by-step algorithms — plug the numbers into these exact sequences</div>
+    </div>
+    <div class="pg-meta">~7 questions on exam<br>Show every step</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-1</span><span class="ctitle">Black-Scholes Call &amp; Put Pricing</span><span class="tag ts2">Lognormal</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Inputs</div>S₀, K, T (years), r̂ (continuous rate), σ. Non-dividend stock.</div>
+      <div class="steps">
+        <div class="step ha"><span class="sn">1</span><span class="sb"><strong>Compute d₁ and d₂:</strong><br><span class="f ca">d₁ = [ln(S₀/K) + (r̂ + σ²/2)T] / (σ√T)</span><br><span class="f ca">d₂ = d₁ − σ√T</span></span><span class="sr">always first</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Find <span class="f">N(d₁), N(d₂)</span> from table. For negative z: <span class="f cb">N(−z) = 1 − N(z)</span></span><span class="sr">normal table</span></div>
+        <div class="step hg"><span class="sn">3</span><span class="sb"><strong>Call:</strong> <span class="f cg">c₀ = S₀·N(d₁) − K·e^{−r̂T}·N(d₂)</span><br><strong>Put:</strong> <span class="f cg">p₀ = K·e^{−r̂T}·N(−d₂) − S₀·N(−d₁)</span></span><span class="sr">BS formulas</span></div>
+        <div class="step"><span class="sn">4</span><span class="sb">Check: <span class="f">c₀ − p₀ = S₀ − K·e^{−r̂T}</span> (put-call parity ✓)</span><span class="sr">verify</span></div>
+      </div>
+      <div class="fb">ATM shortcut (K ≈ F₀): c₀ ≈ p₀ ≈ 0.4 · S₀ · σ√T  [since N(d₁) ≈ N(−d₂) ≈ 0.5, N′(0) ≈ 0.4]</div>
+      <div class="trap"><div class="tl">⚠ Rate Convention</div>If rate is annual compounding, convert first: <span class="f cr">r̂ = ln(1 + r)</span>. Also: e^{−r̂T} = 1/(1+r)^T.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-2</span><span class="ctitle">Binomial Tree Pricing</span><span class="tag to">Options</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Inputs</div>S₀, u, d (up/down factors), r (per period), K, n steps. European or American.</div>
+      <div class="steps">
+        <div class="step hb"><span class="sn">1</span><span class="sb"><strong>Risk-neutral probability:</strong> <span class="f cb">q = (e^{rΔt} − d) / (u − d)</span></span><span class="sr">always first</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Build stock tree forward: <span class="f">S_{uu}=S₀u², S_{ud}=S₀ud, S_{dd}=S₀d²</span></span><span class="sr">forward pass</span></div>
+        <div class="step ha"><span class="sn">3</span><span class="sb">Terminal payoffs: <span class="f ca">call: max(0, S−K)  ·  put: max(0, K−S)</span></span><span class="sr">terminal nodes</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb"><strong>Roll back:</strong> <span class="f cg">V = e^{−rΔt}[q·V_u + (1−q)·V_d]</span><br>American: compare with early-exercise value, take max.</span><span class="sr">backward induction</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb">V at root = European price. American ≥ European always.</span><span class="sr">result</span></div>
+      </div>
+      <div class="note">American call on non-dividend stock: never early exercise (mathematically provable). American put: early exercise optimal when intrinsic &gt; hold value.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-3</span><span class="ctitle">Delta-Gamma Hedging &amp; P&amp;L Estimation</span><span class="tag ts2">Greeks</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Setup</div>Short N calls with per-option Δ, Γ, Θ. Stock moves ΔS over Δt.</div>
+      <div class="steps">
+        <div class="step hb"><span class="sn">1</span><span class="sb"><strong>Scale to position:</strong><br><span class="f cb">Pos Δ = −N·Δ  ·  Pos Γ = −N·Γ  ·  Pos Θ = +N·|Θ|</span> (short = collect theta)</span><span class="sr">sign matters!</span></div>
+        <div class="step ha"><span class="sn">2</span><span class="sb"><strong>Delta hedge:</strong> buy <span class="f ca">N·Δ shares</span> (neutralize Pos Δ). Cost = N·Δ·S₀.</span><span class="sr">hedge trade</span></div>
+        <div class="step hg"><span class="sn">3</span><span class="sb"><strong>Delta-hedged P&L:</strong> <span class="f cg">P&L ≈ ½·(Pos Γ)·(ΔS)² + (Pos Θ)·Δt</span></span><span class="sr">gamma + theta</span></div>
+        <div class="step"><span class="sn">4</span><span class="sb"><strong>Unhedged P&L:</strong> <span class="f">P&L ≈ (Pos Δ)·ΔS + ½·(Pos Γ)·(ΔS)² + (Pos Θ)·Δt</span></span><span class="sr">all three</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb">Other: <span class="f">ΔP&L(vol) ≈ ν·Δσ  ·  ΔP&L(rate) ≈ ρ_rate·Δr</span></span><span class="sr">vega, rho</span></div>
+      </div>
+      <div class="trap"><div class="tl">⚠ Short Gamma Trap</div>Short call → Pos Γ &lt; 0 → ½Γ(ΔS)² always hurts on large moves. Pos Θ &gt; 0 offsets this daily. The tradeoff.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-4</span><span class="ctitle">Minimum Variance Portfolio Computation</span><span class="tag tpo">Portfolio</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Inputs</div>σ_A, σ_B, ρ, r_A, r_B, r_f.</div>
+      <div class="steps">
+        <div class="step ha"><span class="sn">1</span><span class="sb"><strong>Min-var weight:</strong><br><span class="f ca">w_A = (σ_B² − ρσ_Aσ_B) / (σ_A² + σ_B² − 2ρσ_Aσ_B)  ·  w_B = 1 − w_A</span></span><span class="sr">formula</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Portfolio return: <span class="f">r_P = w_Ar_A + w_Br_B</span></span><span class="sr">weighted avg</span></div>
+        <div class="step hb"><span class="sn">3</span><span class="sb">Portfolio vol: <span class="f cb">σ_P = √(w_A²σ_A² + w_B²σ_B² + 2w_Aw_Bσ_Aσ_Bρ)</span></span><span class="sr">quadratic</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb"><strong>Diversification check:</strong> Verify <span class="f cg">σ_P &lt; w_Aσ_A + w_Bσ_B</span> ← always do this!</span><span class="sr">must verify</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb">Sharpe: <span class="f">Sharpe = (r_P − r_f) / σ_P</span></span><span class="sr">performance</span></div>
+      </div>
+      <div class="fb">ρ = 0: w_A = σ_B²/(σ_A²+σ_B²)  ·  ρ = −1: w_A = σ_B/(σ_A+σ_B) → σ_P = 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-5</span><span class="ctitle">GBM / Generalized BM: Distribution &amp; Probabilities</span><span class="tag tb">BM</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Setup</div>dX = a dt + b dW, X₀ given. Find distribution at time t. Compute P(X_t &lt; c).</div>
+      <div class="steps">
+        <div class="step hb"><span class="sn">1</span><span class="sb"><strong>Generalized BM marginal:</strong><br><span class="f cb">X_t ~ N(X₀ + at,  |b|√t)</span>  (mean = X₀ + at, std = |b|√t)</span><span class="sr">direct result</span></div>
+        <div class="step ha"><span class="sn">2</span><span class="sb"><strong>Standardize:</strong> <span class="f ca">P(X_t &lt; c) = N((c − (X₀+at)) / (|b|√t))</span></span><span class="sr">z-score</span></div>
+        <div class="step><span class="sn">3</span><span class="sb">For GBM dS=μS dt+σS dW: <span class="f">S_t = S₀exp{(μ−σ²/2)t+σW_t}</span><br><span class="f">ln(S_t/S₀) ~ N((μ−σ²/2)t, σ√t)</span></span><span class="sr">GBM case</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb"><strong>P(S_t &lt; K):</strong> Standardize the log: <span class="f cg">P(ln S_t &lt; ln K) = N((ln(K/S₀) − (μ−σ²/2)t) / (σ√t))</span></span><span class="sr">lognormal prob</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-6</span><span class="ctitle">Structured Product: min(aR, b) Decomposition</span><span class="tag to">Structured</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Template</div>Payoff = min(aR, b) × Notional, where R = S_T/S₀. Find value.</div>
+      <div class="steps">
+        <div class="step hp"><span class="sn">1</span><span class="sb"><strong>Key identity:</strong> <span class="f cp">min(aR, b) = a·R − a·max(0, R − b/a)</span><br>= <span class="f cp">a × forward − a × call(K* = (b/a)·S₀)</span></span><span class="sr">algebraic id.</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Forward component value: <span class="f">Notional × a × (S₀e^{−qT}) / S₀</span> ≈ Notional × a (at r=dividend=0)</span><span class="sr">fwd value</span></div>
+        <div class="step"><span class="sn">3</span><span class="sb">Call value at K*: use BS with the computed K*.</span><span class="sr">BS formula</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb"><strong>Product value = Notional × [a × fwd/S₀ − a × call(K*)/S₀]</strong></span><span class="sr">combine</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb"><strong>Capital-guaranteed note:</strong> Value = ZCB + participation × call.<br>ZCB cost = Notional × e^{−r̂T}. Budget left = Notional − ZCB → buys calls.</span><span class="sr">ELN variant</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-7</span><span class="ctitle">Forward Pricing &amp; Arbitrage</span><span class="tag to">Forwards</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step hb"><span class="sn">1</span><span class="sb">Fair forward: <span class="f cb">F₀ = S₀·e^{r̂T}</span> (continuous) or <span class="f cb">S₀(1+r)^T</span> (annual)</span><span class="sr">no-arb price</span></div>
+        <div class="step hr"><span class="sn">2a</span><span class="sb">Market &gt; Model: forward overpriced → <span class="f cr">SELL forward + BUY synthetic</span> (borrow, buy stock, deliver)</span><span class="sr">cash-and-carry</span></div>
+        <div class="step hg"><span class="sn">2b</span><span class="sb">Market &lt; Model: forward underpriced → <span class="f cg">BUY forward + SELL synthetic</span> (short stock, invest proceeds)</span><span class="sr">reverse C&amp;C</span></div>
+        <div class="step><span class="sn">3</span><span class="sb">Profit = |F_market − F₀| per unit. Zero initial investment. Riskless.</span><span class="sr">arbitrage profit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">B-8</span><span class="ctitle">Sharpe Ratio, Annualizing, Return Calculations</span><span class="tag tpo">Portfolio</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step hb"><span class="sn">1</span><span class="sb">Sharpe: <span class="f cb">Sharpe = (r̄ − r_f) / σ</span>  →  rearrange: <span class="f cb">r̄ = r_f + Sharpe × σ</span></span><span class="sr">definition</span></div>
+        <div class="step ha"><span class="sn">2</span><span class="sb">Annualize: <span class="f ca">σ_annual = σ_monthly × √12  ·  σ_annual = σ_daily × √252</span></span><span class="sr">always √N</span></div>
+        <div class="step><span class="sn">3</span><span class="sb">Daily return: <span class="f">r_t = (S_t − S_{t−1})/S_{t−1}</span>. Sample std dev uses N−1 denominator.</span><span class="sr">computation</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb">To compare assets: higher Sharpe = better risk-adjusted. Can rank even with different vols.</span><span class="sr">application</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer"><span>MATH 6203 · Section B: Numerical Reference</span><span>BS · Binomial · Greeks · Min-Var · GBM · Structured · Forwards · Sharpe</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SECTION C — DERIVATIONS
+═══════════════════════════════════════ -->
+<div id="page-C" class="page">
+  <div class="pg-head">
+    <div class="pg-head-left">
+      <div class="pg-eye">Section C · 8 pts each</div>
+      <div class="pg-title"><em>Derivations</em> &amp; Proofs</div>
+      <div class="pg-sub">State every assumption — each numbered step is worth partial credit</div>
+    </div>
+    <div class="pg-meta">~4 questions on exam<br>State assumptions explicitly</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-1</span><span class="ctitle">Itô–Doeblin: Finding dY = d[f(X_t)]</span><span class="tag ti">Itô Calculus</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Template</div>dX = μX dt + σX dW (GBM). Find dY for Y = f(X).</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Identify: <span class="f cb">a = μX_t</span> (drift), <span class="f cr">b = σX_t</span> (diffusion) from the SDE.</span><span class="sr">read off</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Compute: <span class="f ca">f′(x), f″(x)</span>. Note <span class="f">∂f/∂t = 0</span> if f has no explicit time dependence.</span><span class="sr">3 derivatives</span></div>
+        <div class="step hp"><span class="sn">3</span><span class="sb"><strong>Itô–Doeblin formula:</strong><br><span class="f cp">dY = [∂f/∂t + a·f′ + ½b²·f″] dt + b·f′ dW</span></span><span class="sr">THE formula</span></div>
+        <div class="step"><span class="sn">4</span><span class="sb">Substitute a, b, f′, f″. Simplify. Express result in terms of Y_t if possible.</span><span class="sr">algebra</span></div>
+        <div class="step hg"><span class="sn">5</span><span class="sb">State: drift coef = [···], diffusion coef = [···]. Name the process if recognized (GBM, gen. BM, etc.).</span><span class="sr">conclude</span></div>
+      </div>
+      <div class="fb">
+        Y = √X:  dY = (½μ − σ²/8)Y dt + ½σY dW  →  GBM(½μ−σ²/8, ½σ)<br>
+        Z = 1/X: dZ = (σ²−μ)Z dt − σZ dW  →  GBM(σ²−μ, −σ)<br>
+        Y = ln X: dY = (μ − σ²/2)dt + σ dW  →  Generalized BM (const. coefs)
+      </div>
+      <div class="trap"><div class="tl">⚠ #1 Error</div>Forgetting <strong>½b²f″ dt</strong>. Without it you have classical calculus, not Itô. This term is the entire point.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-2</span><span class="ctitle">Verifying a Process Is a Standard Brownian Motion</span><span class="tag tb">BM</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Template</div>Given continuous (X_t). Prove (or disprove) it is a standard BM. Check all 3 axioms explicitly.</div>
+      <div class="steps">
+        <div class="step hb"><span class="sn">i</span><span class="sb"><strong>Axiom 1 — Initial value:</strong> Show <span class="f cb">X₀ = 0</span>. (State it even if trivial.)</span><span class="sr">state it</span></div>
+        <div class="step hb"><span class="sn">ii</span><span class="sb"><strong>Axiom 2 — Normal increments with correct variance:</strong><br>Show <span class="f cb">E[X_t] = 0</span> and <span class="f cb">Var(X_t) = t</span>.<br>Use: <span class="f">Var(a·W_{bt}) = a²·b·t</span></span><span class="sr">key calculation</span></div>
+        <div class="step hb"><span class="sn">iii</span><span class="sb"><strong>Axiom 3 — Independent increments:</strong> Argue non-overlapping intervals are independent (inherits from W or W̃ by independence).</span><span class="sr">usually brief</span></div>
+        <div class="step hg"><span class="sn">iv</span><span class="sb">All three hold → <span class="f cg">(X_t) is a standard BM</span>. Or: identify which axiom fails → NOT a BM.</span><span class="sr">conclude</span></div>
+      </div>
+      <div class="fb">
+        X_t = ½W_{4t}: Var = ¼·4t = t ✓ → IS a BM<br>
+        X_t = ρW_t + √(1−ρ²)W̃_t: Var = ρ²t+(1−ρ²)t = t ✓ → IS a BM<br>
+        X_t = 2W_t: Var = 4t ≠ t → NOT a standard BM (it's BM with diffusion 2)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-3</span><span class="ctitle">GBM Explicit Solution &amp; Log-Return Distribution</span><span class="tag ti">Itô</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Solve</div>dS = μS dt + σS dW, S₀ &gt; 0. Derive explicit S_T and its distribution.</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Let <span class="f">Y = ln S</span>. Then <span class="f ca">f′ = 1/S, f″ = −1/S²</span>, ∂f/∂t = 0.</span><span class="sr">choose f</span></div>
+        <div class="step hp"><span class="sn">2</span><span class="sb">Itô formula: <span class="f">d(ln S) = (μ − <span class="cr">½σ²</span>)dt + σ dW</span><br>Itô correction: ½·(σS)²·(−1/S²) = <span class="cr">−σ²/2</span></span><span class="sr">KEY step</span></div>
+        <div class="step"><span class="sn">3</span><span class="sb">Integrate 0 to T: <span class="f">ln(S_T/S₀) = (μ − σ²/2)T + σW_T</span></span><span class="sr">integrate</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb">Exponentiate: <span class="f cg">S_T = S₀ · exp{(μ − σ²/2)T + σW_T}</span></span><span class="sr">explicit sol. ✓</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb">W_T ~ N(0,√T) → <span class="f">ln(S_T/S₀) ~ N((μ−σ²/2)T, σ√T)</span></span><span class="sr">distribution</span></div>
+      </div>
+      <div class="insight"><div class="il">Why −σ²/2?</div>So that E[S_T] = S₀e^{μT}. From lognormal: E[e^X] = e^{m+s²/2} for X~N(m,s). With m=(μ−σ²/2)T and s=σ√T: E[S_T] = S₀e^{(μ−σ²/2)T + σ²T/2} = S₀e^{μT} ✓</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-4</span><span class="ctitle">Proof: E[max(0, X)] = s/√(2π) → ATM Call Proxy</span><span class="tag tc">Analysis</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Prove</div>X ~ N(0, s). Show 𝔼[max(0, X)] = s/√(2π) ≈ 0.4s. Derive ATM proxy c₀ ≈ 0.4·S₀·σ√T.</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Max is 0 for x ≤ 0: <span class="f">𝔼 = ∫₀^∞ x · (1/s√2π)·e^{−x²/(2s²)} dx</span></span><span class="sr">definition</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Factor: <span class="f">= (1/s√2π) ∫₀^∞ x·e^{−x²/(2s²)} dx</span></span><span class="sr">factor</span></div>
+        <div class="step ha"><span class="sn">3</span><span class="sb"><strong>Substitution:</strong> <span class="f ca">u = x²/(2s²) → x dx = s² du</span>. Limits: 0 → ∞.</span><span class="sr">u-substitution</span></div>
+        <div class="step"><span class="sn">4</span><span class="sb"><span class="f">= (1/s√2π)·s²·∫₀^∞ e^{−u} du = (s/√2π)·[−e^{−u}]₀^∞ = (s/√2π)·1</span></span><span class="sr">∫e^{−u}du=1</span></div>
+        <div class="step hg"><span class="sn">5</span><span class="sb">Result: <span class="f cg">𝔼[max(0,X)] = s/√(2π)</span>. Since 1/√(2π) ≈ 0.3989 ≈ 0.4. □</span><span class="sr">QED ✓</span></div>
+      </div>
+      <div class="sdiv" style="margin:10px 0 8px;"><div class="sdiv-line"></div><div class="sdiv-label">ATM Call Proxy Corollary</div><div class="sdiv-line"></div></div>
+      <div class="steps">
+        <div class="step"><span class="sn">6</span><span class="sb">ATM call payoff: max(0, S_{dt}−S₀) ≈ max(0, σS₀W_{dt}) = σS₀·max(0, W_{dt})</span><span class="sr">linearize</span></div>
+        <div class="step"><span class="sn">7</span><span class="sb">W_{dt}~N(0,√dt) → s=√dt. Apply result: <span class="f">c₀ = σS₀·√dt/√(2π)</span></span><span class="sr">apply</span></div>
+        <div class="step hg"><span class="sn">8</span><span class="sb">Replace dt→T: <span class="f cg">c₀ = S₀σ√T/√(2π) ≈ 0.4·S₀·σ√T</span></span><span class="sr">proxy ✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-5</span><span class="ctitle">Black-Scholes PDE &amp; Theta–Gamma Exact Relationship</span><span class="tag ts2">BS PDE</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Derive</div>BS PDE via delta hedging. Rearrange for exact Θ–Γ–carry relationship.</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Risk-neutral dynamics: <span class="f">dS = r̂S dt + σS dW</span></span><span class="sr">setup</span></div>
+        <div class="step"><span class="sn">2</span><span class="sb">Itô on f(t,S): <span class="f">df = (Θ + r̂SΔ + ½σ²S²Γ)dt + σSΔ dW</span></span><span class="sr">Itô formula</span></div>
+        <div class="step"><span class="sn">3</span><span class="sb">Delta-hedge Π = f − Δ·S: <span class="f">dΠ = df − Δ dS = (Θ + ½σ²S²Γ)dt</span>. The dW term cancels.</span><span class="sr">hedge</span></div>
+        <div class="step ha"><span class="sn">4</span><span class="sb">No-arb: hedged portfolio earns risk-free: <span class="f ca">dΠ = r̂·Π·dt = r̂(f−ΔS)dt</span></span><span class="sr">no-arbitrage</span></div>
+        <div class="step hg"><span class="sn">5</span><span class="sb">Equate and rearrange: <span class="f cg">r̂f = Θ + r̂SΔ + ½σ²S²Γ</span>. This is the BS PDE. □</span><span class="sr">BS PDE ✓</span></div>
+        <div class="step hb"><span class="sn">6</span><span class="sb">Rearrange for Θ: <span class="f cb">Θ = r̂(f − SΔ) − ½σ²S²Γ</span></span><span class="sr">exact form</span></div>
+        <div class="step hr"><span class="sn">7</span><span class="sb">Proxy <span class="f cr">Θ ≈ −½σ²S²Γ</span> is <strong>exact only when r̂ = 0</strong>. The carry r̂(f−SΔ) is zero only if rates are zero.</span><span class="sr">condition!</span></div>
+      </div>
+      <div class="result"><span class="rl">Exact</span><span class="rf">Θ = r̂(f − SΔ) − ½σ²S²Γ &nbsp;&nbsp; [proxy exact only if r̂ = 0]</span><span class="qed">□</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-6</span><span class="ctitle">Greek Relationships via Put-Call Parity — Differentiate, Don't Derive</span><span class="tag to">Parity Greeks</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Strategy</div>Start from c − p = φ = S − Ke^{−r̂T}. Differentiate w.r.t. each parameter.</div>
+      <div class="steps">
+        <div class="step hb"><span class="sn">∂/∂S</span><span class="sb"><span class="f">Δ_c − Δ_p = ∂φ/∂S = 1</span> → <span class="f cb">Δ_put = Δ_call − 1 = N(d₁) − 1</span></span><span class="sr">Delta</span></div>
+        <div class="step hb"><span class="sn">∂²/∂S²</span><span class="sb"><span class="f">Γ_c − Γ_p = ∂²φ/∂S² = 0</span> (φ linear in S) → <span class="f cb">Γ_call = Γ_put</span></span><span class="sr">Gamma</span></div>
+        <div class="step hb"><span class="sn">∂/∂σ</span><span class="sb"><span class="f">ν_c − ν_p = ∂φ/∂σ = 0</span> → <span class="f cb">ν_call = ν_put</span></span><span class="sr">Vega</span></div>
+        <div class="step ha"><span class="sn">∂/∂r</span><span class="sb"><span class="f">ρ_c − ρ_p = ∂φ/∂r = KTe^{−r̂T} &gt; 0</span> → <span class="f ca">ρ_call &gt; ρ_put</span> (calls gain more from rising rates)</span><span class="sr">Rho</span></div>
+        <div class="step hr"><span class="sn">∂/∂t</span><span class="sb"><span class="f">Θ_c − Θ_p = ∂φ/∂t = −r̂Ke^{−r̂T} &lt; 0</span> → <span class="f cr">Θ_call &lt; Θ_put</span></span><span class="sr">Theta</span></div>
+      </div>
+      <div class="insight"><div class="il">Rule</div>Γ and ν are always equal for calls and puts. Δ, Θ, ρ differ — use parity to find the relationship instantly.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-7</span><span class="ctitle">Perpetuity P = c/y and Taylor P&amp;L</span><span class="tag tc">Calculus</span></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Geometric series: <span class="f">P = Σ_{n=1}^∞ c/(1+y)^n = (c/(1+y)) × 1/(1 − 1/(1+y))</span></span><span class="sr">∞ sum</span></div>
+        <div class="step hg"><span class="sn">2</span><span class="sb">Simplify: <span class="f cg">P = c/y</span> □</span><span class="sr">P = c/y ✓</span></div>
+        <div class="step hb"><span class="sn">3</span><span class="sb">Duration: <span class="f cb">dP/dy = −c/y²</span></span><span class="sr">1st deriv</span></div>
+        <div class="step ha"><span class="sn">4</span><span class="sb">Convexity: <span class="f ca">d²P/dy² = 2c/y³ &gt; 0</span> always (P is a convex function of y)</span><span class="sr">2nd deriv</span></div>
+        <div class="step hp"><span class="sn">5</span><span class="sb">Taylor P&L: <span class="f cp">ΔP ≈ −(c/y²)Δy + (c/y³)(Δy)²</span></span><span class="sr">2nd-order Taylor</span></div>
+      </div>
+      <div class="note">The convexity term (c/y³)(Δy)² &gt; 0 always — gains from large yield moves in either direction. Bond analog of long gamma. This is why convex bonds are valuable.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-8</span><span class="ctitle">Min-Variance Portfolio via First-Order Conditions</span><span class="tag tpo">Portfolio</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Minimize</div>σ_P² = w²σ_A² + (1−w)²σ_B² + 2w(1−w)σ_Aσ_Bρ w.r.t. w.</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb">Expand: <span class="f">σ_P² = w²(σ_A²+σ_B²−2σ_Aσ_Bρ) + w(−2σ_B²+2σ_Aσ_Bρ) + σ_B²</span></span><span class="sr">expand</span></div>
+        <div class="step ha"><span class="sn">2</span><span class="sb">FOC: <span class="f ca">dσ_P²/dw = 2w(σ_A²+σ_B²−2ρσ_Aσ_B) + (−2σ_B²+2ρσ_Aσ_B) = 0</span></span><span class="sr">set = 0</span></div>
+        <div class="step"><span class="sn">3</span><span class="sb">Solve: <span class="f">w(σ_A²+σ_B²−2ρσ_Aσ_B) = σ_B²−ρσ_Aσ_B</span></span><span class="sr">rearrange</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb"><span class="f cg">w* = (σ_B² − ρσ_Aσ_B) / (σ_A² + σ_B² − 2ρσ_Aσ_B)</span> □</span><span class="sr">min-var ✓</span></div>
+        <div class="step"><span class="sn">5</span><span class="sb">SOC: <span class="f">d²σ_P²/dw² = 2(σ_A²+σ_B²−2ρσ_Aσ_B) &gt; 0</span> when ρ &lt; 1. Confirms minimum. ✓</span><span class="sr">SOC check</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">C-9</span><span class="ctitle">Lognormal Mean: E[e^X] = e^{m + s²/2}</span><span class="tag tp">Probability</span></div>
+    <div class="card-body">
+      <div class="given"><div class="gl">Prove</div>X ~ N(m, s). Show 𝔼[e^X] = e^{m + s²/2}.</div>
+      <div class="steps">
+        <div class="step"><span class="sn">1</span><span class="sb"><span class="f">𝔼[e^X] = (1/s√2π) ∫_{−∞}^∞ e^x · e^{−(x−m)²/(2s²)} dx</span></span><span class="sr">definition</span></div>
+        <div class="step ha"><span class="sn">2</span><span class="sb"><strong>Complete the square</strong> in the combined exponent:<br><span class="f ca">x − (x−m)²/(2s²) = m + s²/2 − (x−m−s²)²/(2s²)</span></span><span class="sr">algebra</span></div>
+        <div class="step"><span class="sn">3</span><span class="sb"><span class="f">= e^{m+s²/2} · (1/s√2π) ∫_{−∞}^∞ e^{−(x−m−s²)²/(2s²)} dx</span></span><span class="sr">factor</span></div>
+        <div class="step hg"><span class="sn">4</span><span class="sb">The integral = 1 (normal density). Result: <span class="f cg">𝔼[e^X] = e^{m + s²/2}</span> □</span><span class="sr">QED ✓</span></div>
+      </div>
+      <div class="note">Application to GBM: ln(S_T/S₀) ~ N((μ−σ²/2)T, σ√T), so E[S_T] = S₀·e^{(μ−σ²/2)T + σ²T/2} = S₀e^{μT} ✓</div>
+    </div>
+  </div>
+
+  <div class="doc-footer"><span>MATH 6203 · Section C: Derivations</span><span>C1 Itô · C2 BM · C3 GBM · C4 E[max] · C5 BS-PDE · C6 Parity Greeks · C7 Perpetuity · C8 Min-Var · C9 Lognormal</span></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SECTION D — CONCEPTUAL
+═══════════════════════════════════════ -->
+<div id="page-D" class="page">
+  <div class="pg-head">
+    <div class="pg-head-left">
+      <div class="pg-eye">Section D · 5 pts each</div>
+      <div class="pg-title"><em>Conceptual</em> Questions</div>
+      <div class="pg-sub">Model answers — write in full sentences, give financial intuition</div>
+    </div>
+    <div class="pg-meta">~4 questions on exam<br>Intuition &gt; formulas here</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-1</span><span class="ctitle">Why GBM, Not Linear BM, for Stock Prices?</span><span class="tag tb">BM / GBM</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: Why is GBM preferred over generalized (linear) BM for modeling equity prices?</div>
+      <div class="cba"><strong>1. Limited liability:</strong> Stock prices cannot go negative. GBM: S_t = S₀exp{···} &gt; 0 always. Linear BM S_t = S₀ + μt + σW_t is normally distributed and allows S_t &lt; 0 — economically invalid.<br><br>
+      <strong>2. Percentage (relative) volatility:</strong> Linear BM has constant <em>absolute</em> volatility — a $5 move is equally likely at a $10 stock and a $1000 stock. Empirically, volatility scales with price: a 2% daily move is realistic regardless of price level. GBM has constant <em>relative</em> (percentage) volatility σ.<br><br>
+      <strong>Limitation:</strong> GBM implies lognormal returns — no fat tails, no skewness. Actual equity returns have excess kurtosis and negative skew (crashes are more frequent and severe than predicted). Despite this, GBM is analytically tractable and is the foundation of Black-Scholes.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-2</span><span class="ctitle">The Gamma–Theta Tradeoff</span><span class="tag ts2">Greeks</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: Explain intuitively why long gamma benefits from volatility, and how this trades off against theta.</div>
+      <div class="cba"><strong>Why gamma generates P&L from moves:</strong> Delta-hedged P&L ≈ ½Γ(ΔS)². Since (ΔS)² ≥ 0 always, the sign of Γ alone determines whether moves help or hurt — regardless of direction. Long Γ means every stock move generates positive P&L. The delta re-hedges at a gain each time.<br><br>
+      <strong>Short gamma:</strong> Every move requires rehedging at a loss. Larger moves = larger loss. This is why short gamma positions hate realized volatility.<br><br>
+      <strong>The cost — theta:</strong> From the BS PDE: Θ = r̂(f−SΔ) − ½σ²S²Γ. With Γ &gt; 0, Θ is more negative. You pay time decay every day you hold long options. The tradeoff in one line:<br>
+      <em>Long gamma: pay theta (implied vol) daily, earn from moves (realized vol).<br>Short gamma: collect theta daily, lose on moves.</em><br><br>
+      <strong>Profitability:</strong> Long gamma is profitable when realized vol &gt; implied vol priced into the option. Short gamma is profitable when realized vol &lt; implied vol.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-3</span><span class="ctitle">VIX as a "Fear Gauge" — Evidence &amp; Limitations</span><span class="tag tc">Conceptual</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: Does data support calling VIX the "fear gauge"? Limitations?</div>
+      <div class="cba"><strong>Evidence supporting the label:</strong> The correlation between daily S&P 500 returns (X) and daily VIX changes (Y) is strongly negative, typically −0.7 to −0.8. Linear regression Y = aX + b gives a significantly negative slope. When markets sell off sharply, investors buy put options to hedge — this demand drives up put premiums, which raises implied volatility, which is VIX.<br><br>
+      <strong>Limitations:</strong><br>
+      (i) VIX measures <em>implied</em> (expected future) volatility, not <em>realized</em> volatility — it can overstate actual fear or reflect supply/demand distortions.<br>
+      (ii) Bidirectional: VIX can spike on upside gaps too; it measures uncertainty, not directional fear.<br>
+      (iii) Scope: VIX is based only on S&P 500 options — it's a proxy for U.S. large-cap equity risk, not universal sentiment.<br>
+      (iv) Reflexivity: once labeled "fear gauge," investors trade VIX products, which can distort it from its original signal.<br><br>
+      <strong>Conclusion:</strong> The label is statistically justified but should be interpreted as a proxy for option market risk pricing. Use it alongside realized vol and other measures.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-4</span><span class="ctitle">Capital-Guaranteed Note: Replication &amp; Bank Profit</span><span class="tag to">Structured Products</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: How does a bank price and hedge a capital-guaranteed equity-linked note? Where does its profit come from?</div>
+      <div class="cba"><strong>Structure decomposition:</strong> Redemption = 100% principal (guaranteed) + Participation × max(0, Index return). This is exactly: a <strong>zero-coupon bond</strong> (guarantees the principal) + <strong>vanilla call option</strong> (provides equity upside).<br><br>
+      <strong>Pricing:</strong> ZCB costs e^{−r̂T} per dollar of face. Budget equation: ZCB cost + Participation × Call price = par. If par = $1, ZCB costs $0.85 (say), leaving $0.15 to buy calls. Participation = $0.15 / call price.<br><br>
+      <strong>Hedge:</strong> Bank simultaneously buys the ZCB and calls in the market → no residual market risk. The payoff is fully replicated.<br><br>
+      <strong>Bank profit:</strong> (i) Bid-offer spreads on options and ZCBs. (ii) Dividend income (stock pays dividends; index call is on price-only index, so bank captures dividends by delta-hedging with actual stocks). (iii) Setting participation slightly below fair value — leaving a margin.<br><br>
+      The investor gets capital protection + upside participation. The bank gets origination fees and spread. Both sides benefit — the cost is the investor earns less than they would from direct equity exposure.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-5</span><span class="ctitle">Put-Call Parity — Intuition &amp; Arbitrage Argument</span><span class="tag to">Options</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: Explain put-call parity intuitively and what happens if it's violated.</div>
+      <div class="cba"><strong>Identity:</strong> c − p = S − Ke^{−r̂T} = φ (the forward contract value). A long call and short put with the same K and T behave exactly like a long forward: you lock in buying the stock at K at time T regardless of where it ends up.<br><br>
+      <strong>Intuition:</strong> (Long call) − (long put) covers all scenarios: if S_T &gt; K, call pays S_T−K; if S_T &lt; K, put costs K−S_T. Net = S_T − K in all cases = a forward. So c − p must equal the present value of that forward.<br><br>
+      <strong>Arbitrage if violated:</strong><br>
+      If c − p &gt; φ: sell call + buy put + buy forward → riskless profit today + zero net payoff at T.<br>
+      If c − p &lt; φ: buy call + sell put + sell forward → riskless profit today.<br><br>
+      <strong>Model-free:</strong> Put-call parity holds for ANY no-arbitrage model. It's a consequence of replication, not distributional assumptions. This makes it one of the most robust results in derivatives pricing.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-6</span><span class="ctitle">Implied Volatility — Definition, Interpretation, Vol Smile</span><span class="tag ts2">Black-Scholes</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: What is implied volatility and what does it represent economically?</div>
+      <div class="cba"><strong>Definition:</strong> The value σ* such that BS(σ*) = observed market price. Inverts the BS formula numerically (no closed form for σ*). Every option has its own implied vol, which can differ from the others.<br><br>
+      <strong>Economic meaning:</strong> The option market's consensus forecast of future realized volatility over the option's life. A higher IV means the market expects (or is being paid for) greater uncertainty.<br><br>
+      <strong>IV vs. realized vol:</strong> Implied vol is forward-looking; realized (historical) vol is backward-looking. If realized vol &gt; implied vol, long gamma positions were profitable in hindsight. VIX = 30-day implied vol averaged across S&P strikes.<br><br>
+      <strong>Volatility smile/skew:</strong> In practice, IV is not flat across strikes. OTM puts typically have higher IV than ATM calls (negative skew). This reflects: (i) fat left tails in real returns, (ii) demand for downside hedges. The existence of the smile shows GBM/lognormal is an imperfect model.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-7</span><span class="ctitle">Delta Hedging — What It Eliminates and What Remains</span><span class="tag ts2">Risk Management</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: What risks does delta hedging eliminate, and what remains?</div>
+      <div class="cba"><strong>Eliminates:</strong> First-order (linear) sensitivity to stock price changes. After hedging with Δ shares, a small move ΔS produces approximately zero P&L from the delta component.<br><br>
+      <strong>Does NOT eliminate:</strong><br>
+      · <strong>Gamma risk:</strong> Non-linear exposure remains. P&L ≈ ½Γ(ΔS)². Large moves cause losses (short gamma) or gains (long gamma).<br>
+      · <strong>Theta:</strong> Time decay continues regardless of hedging.<br>
+      · <strong>Vega:</strong> Changes in implied volatility affect option value even if stock price is fixed.<br>
+      · <strong>Gap/jump risk:</strong> Continuous delta hedging is impossible in practice. Discrete rebalancing leaves residual exposure.<br>
+      · <strong>Model risk:</strong> If the actual stock dynamics differ from GBM (fat tails, jumps, stochastic vol), the theoretical delta hedge is wrong.<br><br>
+      <strong>Net effect:</strong> Delta hedging converts a directional equity bet into a volatility bet. A delta-hedged book is essentially a position on whether realized vol will exceed or fall short of the implied vol embedded in the option's price.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-8</span><span class="ctitle">Jensen's Inequality, Volatility Drag &amp; Geometric Mean</span><span class="tag tc">Mathematics</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: How does Jensen's inequality explain the −σ²/2 correction in GBM and the difference between geometric and arithmetic mean returns?</div>
+      <div class="cba"><strong>Jensen's inequality:</strong> For convex f: E[f(X)] ≥ f(E[X]). The exponential function e^x is convex, so E[e^X] ≥ e^{E[X]}.<br><br>
+      <strong>Implication for GBM:</strong> If ln(S_T/S₀) = Y ~ N(m, σ√T), then E[S_T/S₀] = E[e^Y] = e^{m + σ²T/2} (lognormal mean formula). To maintain E[S_T] = S₀e^{μT}, we need m + σ²T/2 = μT → m = (μ − σ²/2)T. This is the source of the −σ²/2 Itô correction.<br><br>
+      <strong>Volatility drag in practice:</strong> A stock up 10% then down 10%: √(1.1 × 0.9) = √0.99 ≈ 0.995 &lt; 1. Geometric mean return &lt; arithmetic mean return. The gap is approximately σ²/2 per year — larger variance means more drag on compound growth.<br><br>
+      <strong>Compounding rate theorem:</strong> The true annualized compound return R satisfies (1+R)^T = ∏(1+r_i)^{Δt_i}. By Jensen (since compounding is convex), R ≤ arithmetic average of r_i. Moral: use geometric mean for actual wealth calculations, not arithmetic mean.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-9</span><span class="ctitle">Binomial Model vs. Black-Scholes — Relationship</span><span class="tag ts2">Models</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: How does the binomial model relate to Black-Scholes, and when do you use each?</div>
+      <div class="cba"><strong>Convergence:</strong> As n → ∞ steps (Δt = T/n → 0), the binomial model converges to Black-Scholes. The discrete random walk converges to Brownian motion by the CLT. With u = e^{σ√Δt}, d = 1/u, the binomial price → BS price exactly.<br><br>
+      <strong>Both use risk-neutral pricing:</strong> The risk-neutral probability q in the binomial tree and the risk-neutral measure Q in BS are the same concept — making expected return = r_f, then discounting at r_f.<br><br>
+      <strong>When to use binomial:</strong> (i) American options (check early exercise at every node — no closed-form BS exists for American puts). (ii) Barrier options or path-dependent features. (iii) Pedagogically clearer.<br><br>
+      <strong>When to use BS:</strong> (i) European vanilla options — faster closed-form answer. (ii) Computing Greeks analytically. (iii) Deriving the PDE and understanding continuous-time theory.
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="cid">D-10</span><span class="ctitle">Convexity of Bonds — Perpetuity Analogy to Long Gamma</span><span class="tag tc">Fixed Income</span></div>
+    <div class="card-body">
+      <div class="cb2"><div class="cbq">Q: What does convexity mean for a perpetuity, and how does it relate to long gamma in options?</div>
+      <div class="cba"><strong>Convexity defined:</strong> P = c/y is a convex function of y: d²P/dy² = 2c/y³ &gt; 0. This means the price-yield curve is curved upward — price rises more for a given yield decrease than it falls for the same yield increase.<br><br>
+      <strong>Taylor P&L:</strong> ΔP ≈ −(c/y²)Δy + (c/y³)(Δy)². The convexity term (c/y³)(Δy)² &gt; 0 always — large yield moves in either direction add positive P&L beyond the duration estimate.<br><br>
+      <strong>Analogy to long gamma:</strong><br>
+      · Long gamma: P&L ≈ ½Γ(ΔS)² → benefits from any large stock move<br>
+      · Long convexity: ΔP ≈ (c/y³)(Δy)² → benefits from any large yield move<br>
+      Both are non-linear, both benefit from realized volatility, both have a "cost" (options: theta; convexity: lower yield accepted by investors).<br><br>
+      <strong>Bottom line:</strong> A highly convex bond is valuable in volatile rate environments, just as long gamma is valuable in volatile equity markets. The investor pays for this through a lower yield (price premium for convexity).
+      </div></div>
+    </div>
+  </div>
+
+  <div class="doc-footer"><span>MATH 6203 · Section D: Conceptual Reference</span><span>GBM · Gamma-Theta · VIX · ELN · Put-Call Parity · Implied Vol · Delta Hedging · Jensen · Binomial · Convexity</span></div>
+</div>
+
+</div><!-- /shell -->
+
+<script>
+function show(s){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+s).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.querySelector('.ts') && t.querySelector('.ts').textContent===s) t.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='1')show('A');
+  if(e.key==='2')show('B');
+  if(e.key==='3')show('C');
+  if(e.key==='4')show('D');
+});
+</script>
+</body>
+</html>
